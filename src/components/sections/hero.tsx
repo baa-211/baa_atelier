@@ -81,10 +81,35 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-md text-base text-paper/90 sm:text-lg"
+            className="mt-6 max-w-xl text-base text-paper/90 sm:text-lg"
           >
-            Design built through craftsmanship.
+            Handcrafted Roman clay, limewash &amp; plaster finishes for
+            residential and commercial spaces — plus a curated collection of
+            rare objects.
           </motion.p>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href="/contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-paper px-7 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:bg-sage hover:text-paper"
+            >
+              Start a project
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                &rarr;
+              </span>
+            </a>
+            <a
+              href="/projects"
+              className="inline-flex items-center gap-3 rounded-full border border-paper/50 px-7 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-paper backdrop-blur-sm transition-colors hover:bg-paper/10"
+            >
+              View our work
+            </a>
+          </motion.div>
         </div>
       </motion.div>
 

@@ -6,6 +6,7 @@ import { projects, getProject } from "@/content/projects";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { Reveal } from "@/components/motion/reveal";
 import { MaskHeading } from "@/components/motion/mask-heading";
+import { CtaBand } from "@/components/cta-band";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -123,6 +124,22 @@ export default async function ProjectDetail({
       <section className="pb-24 sm:pb-32">
         <ProjectGallery images={project.gallery} />
       </section>
+
+      {/* conversion */}
+      <CtaBand
+        kicker="Want this for your space?"
+        titleLines={[
+          <span key="1">
+            Let&apos;s craft <span className="italic">yours</span>.
+          </span>,
+        ]}
+        body={`Love the finish on ${project.title}? We can bring the same handcrafted texture to your ${
+          project.category === "commercial" ? "business" : "home"
+        }.`}
+        primary={{ label: "Start a project", href: "/contact" }}
+        secondary={{ label: "Our services", href: "/#services" }}
+        variant="sage"
+      />
 
       {/* next project */}
       <Link

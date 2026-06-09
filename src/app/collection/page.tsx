@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/motion/reveal";
+import { CtaBand } from "@/components/cta-band";
 import { collection } from "@/content/collection";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function CollectionPage() {
             Art <span className="italic font-normal">&amp;</span> Objects
           </span>,
         ]}
-        lead="A rotating selection of rare finds and collectible pieces — discovered, restored, and offered by the atelier. New treasures appear often."
+        lead="A rotating selection of rare finds and collectible pieces — art, furniture, lighting, and vessels, available to acquire. Each piece can be shipped or picked up; tap any item to inquire."
       />
 
       <section className="mx-auto max-w-[1500px] px-5 pb-28 sm:px-8 sm:pb-36">
@@ -80,6 +81,14 @@ export default function CollectionPage() {
           </Reveal>
         </div>
       </section>
+
+      <CtaBand
+        kicker="Looking for something particular?"
+        titleLines={["Tell us what", <span key="2">you&apos;re after.</span>]}
+        body="Hunting a specific piece, period, or material? We source rare objects on request — share what you have in mind."
+        primary={{ label: "Make a request", href: "/contact" }}
+        variant="sage"
+      />
     </>
   );
 }

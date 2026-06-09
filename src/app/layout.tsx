@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { FloatingCta } from "@/components/floating-cta";
 import { site } from "@/content/site";
 
 const playfair = Playfair_Display({
@@ -70,6 +71,7 @@ export default function RootLayout({
           <Nav nav={site.nav} />
           <main>{children}</main>
           <Footer />
+          <FloatingCta />
         </SmoothScroll>
       </body>
     </html>

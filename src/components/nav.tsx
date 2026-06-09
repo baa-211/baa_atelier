@@ -58,6 +58,19 @@ export function Nav({ nav }: { nav: readonly NavItem[] }) {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              className={`group ml-1 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-colors ${
+                scrolled
+                  ? "border-ink bg-ink text-paper hover:bg-sage-deep hover:border-sage-deep"
+                  : "border-paper/70 text-paper hover:bg-paper hover:text-ink"
+              }`}
+            >
+              Start a project
+              <span className="transition-transform duration-300 group-hover:translate-x-0.5">
+                &rarr;
+              </span>
+            </Link>
           </nav>
 
           {/* mobile toggle */}

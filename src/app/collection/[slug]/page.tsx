@@ -92,7 +92,7 @@ export default async function PiecePage({
               href={mailto}
               className="group inline-flex items-center justify-center gap-3 rounded-full bg-ink px-8 py-4 text-sm uppercase tracking-[0.2em] text-paper transition-colors hover:bg-sage-deep"
             >
-              Inquire
+              Acquire this piece
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 &rarr;
               </span>
