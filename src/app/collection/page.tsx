@@ -9,7 +9,7 @@ import { collection } from "@/content/collection";
 export const metadata: Metadata = {
   title: "Collection",
   description:
-    "Rare finds, collectible pieces, and curated objects — art, furniture, lighting, and vessels offered by baa atelier.",
+    "Rare finds, collectible pieces, and curated objects. Art, furniture, lighting, and vessels offered by baa atelier.",
 };
 
 export default function CollectionPage() {
@@ -22,7 +22,7 @@ export default function CollectionPage() {
             Art <span className="italic font-normal">&amp;</span> Objects
           </span>,
         ]}
-        lead="A rotating selection of rare finds and collectible pieces — art, furniture, lighting, and vessels, available to acquire. Each piece can be shipped or picked up; tap any item to inquire."
+        lead="A rotating selection of rare finds and collectible pieces: art, furniture, lighting, and vessels, all available to acquire. Each piece can be shipped or picked up; tap any item to inquire."
       />
 
       <section className="mx-auto max-w-[1500px] px-5 pb-28 sm:px-8 sm:pb-36">
@@ -85,7 +85,7 @@ export default function CollectionPage() {
       <CtaBand
         kicker="Looking for something particular?"
         titleLines={["Tell us what", <span key="2">you&apos;re after.</span>]}
-        body="Hunting a specific piece, period, or material? We source rare objects on request — share what you have in mind."
+        body="Hunting a specific piece, period, or material? We source rare objects on request, so share what you have in mind."
         primary={{ label: "Make a request", href: "/contact" }}
         variant="sage"
       />

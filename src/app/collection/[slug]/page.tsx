@@ -34,7 +34,7 @@ export default async function PiecePage({
   const piece = getPiece(slug);
   if (!piece) notFound();
 
-  const inquireSubject = encodeURIComponent(`Collection inquiry — ${piece.title}`);
+  const inquireSubject = encodeURIComponent(`Collection inquiry: ${piece.title}`);
   const inquireBody = encodeURIComponent(
     `Hi Baha,\n\nI'm interested in the ${piece.title}${
       piece.designer ? ` by ${piece.designer}` : ""

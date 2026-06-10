@@ -23,7 +23,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/commercial/nysa-botanica/03-mirror.jpg",
     intro:
-      "Design direction, color selection, and handcrafted material application for this commercial space — a layered, living environment where greenery meets warm, troweled surfaces.",
+      "Design direction, color selection, and handcrafted material application for this commercial space. A layered, living environment where greenery meets warm, troweled surfaces.",
     finishes: [
       "Commercial Roman Clay & Limestone Plaster application by baa atelier",
       "Chemically aged mirror, timber detailing, and decorative tile additions",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/commercial/form-la/01-studio.jpg",
     intro:
-      "A design atelier reimagined as a soft, material-forward gallery — limestone-toned plaster, timber warmth, and a quiet palette that lets the work take the stage.",
+      "A design atelier reimagined as a soft, material-forward gallery, with limestone-toned plaster, timber warmth, and a quiet palette that lets the work take the stage.",
     finishes: [
       "Limestone Plaster and lime-based wall finishes",
       "Marmorino detailing across feature surfaces",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/commercial/la-vida/02-space.jpg",
     intro:
-      "Warm, hospitable surfaces for a restaurant and catering space — hand-troweled plaster paired with tile and natural texture to set a relaxed, sun-washed mood.",
+      "Warm, hospitable surfaces for a restaurant and catering space, where hand-troweled plaster pairs with tile and natural texture to set a relaxed, sun-washed mood.",
     finishes: [
       "Hand-troweled lime plaster across primary walls",
       "Decorative tile coordination and warm color direction",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/commercial/asado-gaucho/01-counter.jpg",
     intro:
-      "A robust, characterful finish program for an Argentinian grill — texture and depth that hold up to a working kitchen while feeling crafted and intentional.",
+      "A robust, characterful finish program for an Argentinian grill, with texture and depth that hold up to a working kitchen while feeling crafted and intentional.",
     finishes: [
       "Roman Clay and textured plaster across service and dining walls",
       "Brick and timber integration",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/residential/modern-dark/01-wall.jpg",
     intro:
-      "Atmosphere through texture — a deep, moody feature wall built with feeling. Layered dark plaster catches light and shadow as you move through the room.",
+      "Atmosphere through texture. A deep, moody feature wall built with feeling. Layered dark plaster catches light and shadow as you move through the room.",
     finishes: [
       "Custom-tinted dark Roman Clay feature wall",
       "Hand-burnished sheen with directional movement",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     location: "San Diego",
     cover: "/projects/residential/roman-clay/01-wall.jpg",
     intro:
-      "A warm Roman Clay wall that grounds the room in earth and light — soft, tactile, and quietly luxurious, paired with sculptural furniture and natural grasses.",
+      "A warm Roman Clay wall that grounds the room in earth and light: soft, tactile, and quietly luxurious, paired with sculptural furniture and natural grasses.",
     finishes: [
       "Warm-toned Roman Clay, multi-pass troweled finish",
       "Subtle tonal movement and depth",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
     location: "Los Angeles",
     cover: "/projects/residential/basement/01-remodel.jpg",
     intro:
-      "A full lower-level transformation — fireplace, staircase, and brick details brought together with warm plaster surfaces and refined craftsmanship.",
+      "A full lower-level transformation, bringing fireplace, staircase, and brick details together with warm plaster surfaces and refined craftsmanship.",
     finishes: [
       "Warm plaster across feature walls",
       "Fireplace and brick detailing",

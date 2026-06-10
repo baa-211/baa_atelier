@@ -29,7 +29,7 @@ export function Intro() {
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
                 We design and hand-apply Roman clay, limewash, and lime plaster
-                finishes — feature walls, full interiors, and commercial
+                finishes for feature walls, full interiors, and commercial
                 environments. And we curate a rotating collection of rare art
                 and objects worth living with.
               </p>

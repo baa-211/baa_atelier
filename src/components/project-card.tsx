@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import type { Project } from "@/content/projects";
 
 /**
- * Editorial project card — image with a slow zoom + title overlay on the
+ * Editorial project card: image with a slow zoom + title overlay on the
  * cover, a corner-pinned type label. Used in home previews and project grids.
  */
 export function ProjectCard({

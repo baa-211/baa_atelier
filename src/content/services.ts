@@ -1,5 +1,5 @@
 /**
- * What baa atelier actually offers — the commercial heart of the site.
+ * What baa atelier actually offers: the commercial heart of the site.
  * Two revenue streams: hand-applied finishing services (commissions) and a
  * curated collection of objects for sale.
  */
@@ -16,7 +16,7 @@ export const offerings: Offering[] = [
   {
     title: "Artisan Wall Finishes",
     blurb:
-      "Hand-applied Roman clay, limewash, lime & Venetian plaster, and Marmorino — the textured, light-catching surfaces we're known for.",
+      "Hand-applied Roman clay, limewash, lime & Venetian plaster, and Marmorino: the textured, light-catching surfaces we're known for.",
     points: ["Roman clay & limewash", "Lime / Venetian plaster", "Marmorino Tintoretto"],
     image: "/projects/residential/roman-clay/01-wall.jpg",
     cta: { label: "Finish my walls", href: "/contact" },
@@ -24,7 +24,7 @@ export const offerings: Offering[] = [
   {
     title: "Feature & Accent Walls",
     blurb:
-      "A single statement wall that anchors the whole room — designed, color-matched, and troweled by hand to your space.",
+      "A single statement wall that anchors the whole room, designed, color-matched, and troweled by hand to your space.",
     points: ["Custom color direction", "Depth & movement", "Sealed to last"],
     image: "/projects/residential/modern-dark/01-wall.jpg",
     cta: { label: "Start a feature wall", href: "/contact" },
@@ -32,7 +32,7 @@ export const offerings: Offering[] = [
   {
     title: "Commercial Environments",
     blurb:
-      "Full finish programs for storefronts, studios, and hospitality — durable, characterful surfaces built for working spaces.",
+      "Full finish programs for storefronts, studios, and hospitality, with durable, characterful surfaces built for working spaces.",
     points: ["Storefronts & studios", "Restaurants & hospitality", "Durable top coats"],
     image: "/projects/commercial/form-la/01-studio.jpg",
     cta: { label: "Plan a build-out", href: "/contact" },
@@ -70,7 +70,7 @@ export const processSteps: ProcessStep[] = [
   {
     step: "01",
     title: "Consultation",
-    body: "We talk through your space, its light, and the feeling you want — on-site or from your photos and plans.",
+    body: "We talk through your space, its light, and the feeling you want, on-site or from your photos and plans.",
   },
   {
     step: "02",
@@ -80,7 +80,7 @@ export const processSteps: ProcessStep[] = [
   {
     step: "03",
     title: "Handcrafted Application",
-    body: "Each layer is troweled by hand — multi-pass, with intentional movement and depth no roller can match.",
+    body: "Each layer is troweled by hand in multiple passes, with intentional movement and depth no roller can match.",
   },
   {
     step: "04",

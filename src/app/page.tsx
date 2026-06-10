@@ -15,7 +15,7 @@ export default function Home() {
       {/* what we do */}
       <Intro />
 
-      {/* services — what we make for you */}
+      {/* services: what we make for you */}
       <Services />
 
       {/* the materials we work in */}
@@ -39,7 +39,7 @@ export default function Home() {
             <span className="italic font-normal">&amp;</span> Feeling
           </span>,
         ]}
-        subline="Atmosphere through texture — spaces built with feeling."
+        subline="Atmosphere through texture. Spaces built with feeling."
         cta={{ label: "Residential projects", href: "/projects/residential" }}
       />
 
@@ -67,7 +67,7 @@ export default function Home() {
         variant="ink"
       />
 
-      {/* collection — for sale */}
+      {/* collection: for sale */}
       <Banner
         image="/home/art-furniture.jpg"
         alt="Ornate vintage frame from the baa atelier collection"
@@ -77,7 +77,7 @@ export default function Home() {
             Art <span className="italic font-normal">&amp;</span> Objects
           </span>,
         ]}
-        subline="Rare finds and collectible pieces — art, furniture, lighting, and vessels, available to acquire."
+        subline="Rare finds and collectible pieces: art, furniture, lighting, and vessels, all available to acquire."
         cta={{ label: "Shop the collection", href: "/collection" }}
         height="medium"
       />

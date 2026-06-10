@@ -3,7 +3,7 @@
 import { ParallaxImage } from "@/components/motion/parallax-image";
 
 /**
- * Editorial gallery — images laid out in an asymmetric rhythm. Tall images
+ * Editorial gallery: images laid out in an asymmetric rhythm. Tall images
  * take a narrower column; wide images go full measure. Each drifts with
  * parallax for depth.
  */

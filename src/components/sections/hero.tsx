@@ -84,7 +84,7 @@ export function Hero() {
             className="mt-6 max-w-xl text-base text-paper/90 sm:text-lg"
           >
             Handcrafted Roman clay, limewash &amp; plaster finishes for
-            residential and commercial spaces — plus a curated collection of
+            residential and commercial spaces, plus a curated collection of
             rare objects.
           </motion.p>
 

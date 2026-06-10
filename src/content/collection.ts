@@ -19,7 +19,7 @@ export const collection: CollectionPiece[] = [
     designer: "Thomas Pheasant",
     category: "Lighting",
     price: "$4,000",
-    condition: "Like New — no imperfections",
+    condition: "Like new, no imperfections",
     availability: "Shipping or pick up in the Los Angeles area",
     quantity: "Limited",
     description:

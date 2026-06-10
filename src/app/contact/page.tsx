@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with baa atelier — residential, commercial, or a custom commission. Istanbul · Los Angeles · San Diego.",
+    "Start a project with baa atelier for residential, commercial, or a custom commission work. Istanbul · Los Angeles · San Diego.",
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
             Contact <span className="italic font-normal">me</span>!
           </span>,
         ]}
-        subline="Residential, commercial, or a custom commission — tell me about your space."
+        subline="Residential, commercial, or a custom commission. Tell me about your space."
         height="medium"
       />
 

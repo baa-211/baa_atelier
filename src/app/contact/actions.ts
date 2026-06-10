@@ -12,9 +12,9 @@ export async function sendInquiry(
   _prev: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
-  // honeypot — bots fill hidden fields
+  // honeypot: bots fill hidden fields
   if (formData.get("company")) {
-    return { ok: true, message: "Thank you — your message has been sent." };
+    return { ok: true, message: "Thank you. Your message has been sent." };
   }
 
   const name = String(formData.get("name") ?? "").trim();
@@ -50,7 +50,7 @@ export async function sendInquiry(
     console.log("[contact] New inquiry (RESEND_API_KEY not set):\n" + summary);
     return {
       ok: true,
-      message: "Thank you — your inquiry has been received. Baha will be in touch shortly.",
+      message: "Thank you. Your inquiry has been received, and Baha will be in touch shortly.",
     };
   }
 
@@ -61,12 +61,12 @@ export async function sendInquiry(
       from,
       to: site.email,
       replyTo: email,
-      subject: `New project inquiry — ${name}`,
+      subject: `New project inquiry from ${name}`,
       text: summary,
     });
     return {
       ok: true,
-      message: "Thank you — your inquiry has been sent. Baha will be in touch shortly.",
+      message: "Thank you. Your inquiry has been sent, and Baha will be in touch shortly.",
     };
   } catch (err) {
     console.error("[contact] Resend error:", err);

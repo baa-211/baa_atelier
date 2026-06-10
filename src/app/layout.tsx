@@ -32,11 +32,11 @@ const sacramento = Sacramento({
 export const metadata: Metadata = {
   metadataBase: new URL("https://atelierbaa.com"),
   title: {
-    default: "baa atelier — Movement & Texture",
+    default: "baa atelier · Movement & Texture",
     template: "%s · baa atelier",
   },
   description:
-    "baa atelier — handcrafted finishes, architectural surfaces, and curated material applications. Roman clay, limewash, and lime plaster artistry for residential and commercial spaces. Istanbul · Los Angeles · San Diego.",
+    "baa atelier creates handcrafted finishes, architectural surfaces, and curated material applications. Roman clay, limewash, and lime plaster artistry for residential and commercial spaces. Istanbul · Los Angeles · San Diego.",
   keywords: [
     "Roman clay",
     "limewash",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "Los Angeles",
   ],
   openGraph: {
-    title: "baa atelier — Movement & Texture",
+    title: "baa atelier · Movement & Texture",
     description:
       "Handcrafted finishes, architectural surfaces, and curated material applications.",
     type: "website",

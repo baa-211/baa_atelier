@@ -1,4 +1,4 @@
-# Commit & Branch Conventions — baa atelier
+# Commit & Branch Conventions · baa atelier
 
 These are the house rules for branching and committing on this project. Keep to them so the
 history stays readable for non-developers while still carrying the technical detail engineers need.
@@ -9,9 +9,9 @@ history stays readable for non-developers while still carrying the technical det
 
 Format: `baa_<mon><dd>_v<n>`
 
-- `baa_` — project prefix
-- `<mon><dd>` — lowercase 3-letter month + zero-padded day (e.g. `jun09`)
-- `v<n>` — version of work for that day, starting at `v1`
+- `baa_` is the project prefix
+- `<mon><dd>` is the lowercase 3-letter month + zero-padded day (e.g. `jun09`)
+- `v<n>` is the version of work for that day, starting at `v1`
 
 Examples: `baa_jun09_v1`, `baa_jun09_v2`, `baa_dec24_v1`
 
@@ -20,9 +20,9 @@ Examples: `baa_jun09_v1`, `baa_jun09_v2`, `baa_dec24_v1`
 ## Commit philosophy
 
 - **One group per commit.** Each commit covers a single concern (setup, design system, a
-  page, etc.) — never mix unrelated changes.
-- **Friendly first, technical second.** The top of the message is written for anyone — Baha
-  included — to understand what changed and why. The technical detail lives in a clearly
+  page, etc.). Never mix unrelated changes.
+- **Friendly first, technical second.** The top of the message is written for anyone, Baha
+  included, to understand what changed and why. The technical detail lives in a clearly
   separated section at the bottom.
 - **Bullets, one per line.** No run-on paragraphs.
 - **A minimalist emoji leads every group**, as a quick visual tag for the kind of change.
@@ -34,7 +34,7 @@ Examples: `baa_jun09_v1`, `baa_jun09_v2`, `baa_dec24_v1`
 ```
 <emoji> <Group title in plain language>
 
-- <friendly bullet — what changed, in human terms>
+- <friendly bullet: what changed, in human terms>
 - <friendly bullet>
 - <friendly bullet>
 
@@ -47,7 +47,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 ```
 
 Rules:
-- The first line (subject) is `<emoji> <Group title>` — short, no trailing period.
+- The first line (subject) is `<emoji> <Group title>`, kept short, with no trailing period.
 - Leave one blank line, then the friendly bullets.
 - Separate the technical section with a `---` divider and a `Technical notes:` heading.
 - End every commit with the `Co-Authored-By` trailer.
@@ -72,7 +72,7 @@ Rules:
 | 🐛 | Bug fix |
 | ♻️ | Refactor / cleanup |
 
-Add new rows here if a genuinely new kind of work appears — keep the set small and obvious.
+Add new rows here if a genuinely new kind of work appears, but keep the set small and obvious.
 
 ---
 

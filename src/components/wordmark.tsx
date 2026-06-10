@@ -1,5 +1,5 @@
 /**
- * Live-type brand lockup — script "baa" over letter-spaced "atelier",
+ * Live-type brand lockup: script "baa" over letter-spaced "atelier",
  * echoing the signature logo without shipping a raster for it.
  */
 export function Wordmark({ className = "" }: { className?: string }) {

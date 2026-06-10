@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 /**
- * Persistent conversion anchor — slides in once the visitor has scrolled past
+ * Persistent conversion anchor that slides in once the visitor has scrolled past
  * the hero, on every page except /contact (where the whole page is the form).
  */
 export function FloatingCta() {

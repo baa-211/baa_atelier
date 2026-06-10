@@ -43,7 +43,7 @@ export function Footer() {
             </span>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/65">
               Handcrafted finishes, architectural surfaces, and curated material
-              applications — composed with light, movement, and the human touch.
+              applications, composed with light, movement, and the human touch.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-center gap-6 border-t border-paper/15 pt-8 text-xs uppercase tracking-[0.2em] text-paper/45 sm:flex-row sm:justify-between">
           <span>
-            {site.owner} — &copy; {new Date().getFullYear()} {site.name}
+            {site.owner} · &copy; {new Date().getFullYear()} {site.name}
           </span>
           <Image
             src="/brand/signature.png"

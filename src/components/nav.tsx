@@ -38,7 +38,7 @@ export function Nav({ nav }: { nav: readonly NavItem[] }) {
         <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 sm:px-8">
           <Link
             href="/"
-            aria-label="baa atelier — home"
+            aria-label="baa atelier home"
             onClick={() => setOpen(false)}
             className="relative z-50"
           >

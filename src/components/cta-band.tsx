@@ -4,7 +4,7 @@ import { MaskHeading } from "@/components/motion/mask-heading";
 import { site } from "@/content/site";
 
 /**
- * Strong, repeatable conversion band — drops between content sections to keep
+ * Strong, repeatable conversion band that drops between content sections to keep
  * a clear path to "Start a project" in front of the visitor.
  */
 export function CtaBand({

@@ -12,7 +12,7 @@ export function Services() {
           <SectionLabel kicker="Services" title="What we make for you" />
           <Reveal delay={0.1}>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              From a single accent wall to a full commercial build-out — every
+              From a single accent wall to a full commercial build-out, every
               surface is designed, color-matched, and hand-troweled by the
               atelier.
             </p>

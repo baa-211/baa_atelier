@@ -101,7 +101,7 @@ export default async function ProjectDetail({
                     <ul className="space-y-1.5 text-ink-soft">
                       {project.credits.map((c) => (
                         <li key={c.label}>
-                          {c.label} —{" "}
+                          {c.label}:{" "}
                           <span className="text-sage">{c.value}</span>
                         </li>
                       ))}

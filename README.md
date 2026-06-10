@@ -1,16 +1,16 @@
 # baa atelier
 
-The website for **baa atelier** — Baha Irs's luxury artisan paint-finishing studio and
+The website for **baa atelier**, Baha Irs's luxury artisan paint-finishing studio and
 creative collective. An editorial, magazine-style site (Architectural Digest energy) with
 buttery smooth-scroll animations, built in code.
 
 ## Stack
 
 - **Next.js 15** (App Router) + React 19 + TypeScript
-- **Tailwind CSS v4** — design tokens in [`src/app/globals.css`](src/app/globals.css)
-- **Motion** (`motion/react`) — scroll-linked reveals, masked headings, transitions
-- **Lenis** — site-wide momentum smooth scroll
-- **Resend** — contact-form email delivery (optional; logs inquiries if unconfigured)
+- **Tailwind CSS v4** for styling, with design tokens in [`src/app/globals.css`](src/app/globals.css)
+- **Motion** (`motion/react`) for scroll-linked reveals, masked headings, and transitions
+- **Lenis** for site-wide momentum smooth scroll
+- **Resend** for contact-form email delivery (optional; logs inquiries if unconfigured)
 - Fonts via `next/font`: Playfair Display (display), Hanken Grotesk (UI/body), Sacramento (script)
 
 ## Develop
@@ -28,7 +28,7 @@ src/
   app/                 routes (home, projects, collection, about, contact, faq)
     contact/actions.ts Server Action for the inquiry form (Resend)
   components/          Nav, Footer, Banner, ProjectCard, motion primitives, sections
-  content/             typed content — edit text & image paths here
+  content/             typed content; edit text & image paths here
     site.ts            brand, nav, contact details
     projects.ts        all projects (commercial + residential)
     collection.ts      collection pieces

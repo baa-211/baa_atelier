@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Baha Irs — designer, builder, and craftsman behind baa atelier. Thoughtful design, handcrafted finishes, and material-driven craftsmanship.",
+    "Baha Irs is the designer, builder, and craftsman behind baa atelier. Thoughtful design, handcrafted finishes, and material-driven craftsmanship.",
 };
 
 export default function AboutPage() {
@@ -28,7 +28,7 @@ export default function AboutPage() {
             />
           </div>
           <p className="mt-4 text-sm uppercase tracking-[0.18em] text-ink-faint">
-            {site.owner} — Founder
+            {site.owner}, Founder
           </p>
         </Reveal>
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
               My work blends design, construction, art, and detail to produce
               environments that feel authentic, timeless, and intentionally
-              made — from residential feature walls to full commercial
+              made, from residential feature walls to full commercial
               environments, and the rare collectible piece in between.
             </p>
           </Reveal>

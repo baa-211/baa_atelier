@@ -2,7 +2,7 @@ import { MaskHeading } from "@/components/motion/mask-heading";
 import { Reveal } from "@/components/motion/reveal";
 import type { ReactNode } from "react";
 
-/** Interior-page masthead — sits below the fixed nav on paper. */
+/** Interior-page masthead that sits below the fixed nav on paper. */
 export function PageHeader({
   kicker,
   title,

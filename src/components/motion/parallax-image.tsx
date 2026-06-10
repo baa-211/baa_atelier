@@ -6,7 +6,7 @@ import Image from "next/image";
 
 /**
  * Image inside an overflow-hidden frame whose subject drifts slower than the
- * page — the quiet parallax that gives the site depth. The inner image is
+ * page. The quiet parallax that gives the site depth. The inner image is
  * over-scaled so the drift never reveals an edge.
  */
 export function ParallaxImage({

@@ -10,7 +10,7 @@ export function Process() {
           <SectionLabel kicker="How we work" title="From idea to finish" />
           <Reveal delay={0.1}>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              A clear, collaborative process — so you know exactly what to
+              A clear, collaborative process, so you know exactly what to
               expect, from the first conversation to the final sealed surface.
             </p>
           </Reveal>
