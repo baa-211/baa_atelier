@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "board": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/mission-control/build.mjs"
+    "board": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/mission-control/build.mjs",
+    "board:watch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/mission-control/serve.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0",

@@ -3,11 +3,14 @@
  * baa atelier — mission control board
  *
  * A standalone, local-only studio dashboard. It reads the typed content in
- * `src/content/` plus the local inquiry log and writes a single self-contained
- * HTML file. Nothing here is imported by the site, and the output folder is
- * git-ignored, so the board never deploys.
+ * `src/content/`, the studio's operating data in `.mission-control/data/`, and
+ * the local inquiry log, then writes a single self-contained HTML file.
  *
- *   npm run board
+ *   npm run board          build once
+ *   npm run board:watch    build, serve, and reload on change
+ *
+ * Nothing here is imported by the site and the output folder is git-ignored, so
+ * the board never deploys.
  *
  * Content modules are TypeScript. Node >= 22.18 strips the types natively; on
  * older runtimes we fall back to the `typescript` devDependency.
@@ -17,19 +20,23 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { renderBoard } from "./render.mjs";
+import { loadOperatingData, loadBrand } from "./data.mjs";
+import { renderBoard } from "./render/index.mjs";
+import { analyzeJobs, analyzeFinances, analyzeLegal, analyzeTodos, upcomingCalendar } from "./render/analyze.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "..", "..");
+export const root = path.resolve(here, "..", "..");
 const publicDir = path.join(root, "public");
-const boardDir = path.resolve(root, process.env.INQUIRY_LOG_DIR ?? ".mission-control");
+export const boardDir = path.resolve(root, process.env.INQUIRY_LOG_DIR ?? ".mission-control");
+const dataDir = path.join(boardDir, "data");
+const templateDir = path.join(here, "templates");
 
 /* ---------------------------------------------------------------- content */
 
 async function loadModule(relPath) {
   const file = path.join(root, relPath);
   try {
-    return await import(pathToFileURL(file).href);
+    return await import(`${pathToFileURL(file).href}?v=${Date.now()}`);
   } catch (nativeErr) {
     let ts;
     try {
@@ -83,13 +90,11 @@ const assetMissing = (src) =>
 
 function checkContent({ projects, collection, offerings, finishes, processSteps }) {
   const flags = [];
-  const add = (severity, kind, subject, detail) =>
-    flags.push({ severity, kind, subject, detail });
+  const add = (severity, kind, subject, detail) => flags.push({ severity, kind, subject, detail });
 
   const seenProject = new Set();
   for (const p of projects) {
-    const where = `projects.ts · ${p.slug}`;
-    if (seenProject.has(p.slug)) add("critical", "Project", p.title, `Duplicate slug "${p.slug}" (${where})`);
+    if (seenProject.has(p.slug)) add("critical", "Project", p.title, `Duplicate slug "${p.slug}"`);
     seenProject.add(p.slug);
 
     if (assetMissing(p.cover)) add("critical", "Project", p.title, `Cover image not found: ${p.cover}`);
@@ -119,15 +124,9 @@ function checkContent({ projects, collection, offerings, finishes, processSteps 
     if (!c.availability) add("warning", "Collection", c.title, "No availability set");
   }
 
-  for (const o of offerings) {
-    if (assetMissing(o.image)) add("critical", "Service", o.title, `Image not found: ${o.image}`);
-  }
-  for (const f of finishes) {
-    if (assetMissing(f.image)) add("critical", "Finish", f.name, `Image not found: ${f.image}`);
-  }
-  for (const s of processSteps) {
-    if (!s.body?.trim()) add("warning", "Process", s.title, "Step has no body copy");
-  }
+  for (const o of offerings) if (assetMissing(o.image)) add("critical", "Service", o.title, `Image not found: ${o.image}`);
+  for (const f of finishes) if (assetMissing(f.image)) add("critical", "Finish", f.name, `Image not found: ${f.image}`);
+  for (const s of processSteps) if (!s.body?.trim()) add("warning", "Process", s.title, "Step has no body copy");
 
   const order = { critical: 0, warning: 1 };
   flags.sort((a, b) => order[a.severity] - order[b.severity] || a.subject.localeCompare(b.subject));
@@ -140,8 +139,7 @@ const WEEKS = 8;
 
 function startOfWeek(date) {
   const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const dayFromMonday = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - dayFromMonday);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d;
 }
 
@@ -167,9 +165,16 @@ function weeklyInquiries(entries, now = new Date()) {
   return buckets;
 }
 
-/* ------------------------------------------------------------------ main */
+/* ------------------------------------------------------------------ build */
 
-async function main() {
+const SAMPLE_LABEL = {
+  jobs: "jobs.json",
+  finances: "finances.json",
+  legal: "legal.json",
+  todos: "todos.json",
+};
+
+export async function buildBoard({ live = false } = {}) {
   const [projectsMod, collectionMod, servicesMod, siteMod] = await Promise.all([
     loadModule("src/content/projects.ts"),
     loadModule("src/content/collection.ts"),
@@ -180,50 +185,105 @@ async function main() {
   const projects = projectsMod.projects ?? [];
   const collection = collectionMod.collection ?? [];
   const offerings = servicesMod.offerings ?? [];
-  const finishes = servicesMod.finishes ?? [];
+  const finishesList = servicesMod.finishes ?? [];
   const processSteps = servicesMod.processSteps ?? [];
   const site = siteMod.site;
 
-  const { entries: inquiries, malformed } = await loadInquiries();
-  const flags = checkContent({ projects, collection, offerings, finishes, processSteps });
-  const weeks = weeklyInquiries(inquiries);
+  const [{ entries: inquiries, malformed }, operating, brand] = await Promise.all([
+    loadInquiries(),
+    loadOperatingData({ dataDir, templateDir }),
+    loadBrand(root),
+  ]);
 
-  const galleryTotal = [...projects, ...collection].reduce(
-    (sum, item) => sum + (item.gallery?.length ?? 0),
-    0,
-  );
+  const flags = checkContent({ projects, collection, offerings, finishes: finishesList, processSteps });
+
+  const jobs = analyzeJobs(operating.jobs);
+  const finances = analyzeFinances(operating.finances);
+  const legal = analyzeLegal(operating.legal);
+  const todos = analyzeTodos(operating.todos);
+  const calendar = upcomingCalendar({ todos, legal, finances });
+
+  const sampleFiles = Object.entries({ jobs, finances, legal, todos })
+    .filter(([, analysis]) => analysis.sample)
+    .map(([key]) => SAMPLE_LABEL[key]);
 
   const html = renderBoard({
     site,
-    generatedAt: new Date(),
+    brand,
+    generatedAt: new Date().toLocaleString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }),
     projects,
     collection,
     offerings,
-    finishes,
+    finishes: finishesList,
     inquiries,
     malformed,
+    weeks: weeklyInquiries(inquiries),
+    content: { flags, projectCount: projects.length, collectionCount: collection.length },
     flags,
-    weeks,
-    galleryTotal,
+    jobs,
+    finances,
+    legal,
+    todos,
+    calendar,
+    sampleFiles,
+    seeded: operating.seeded,
+    dataErrors: operating.errors,
+    live,
   });
 
   await mkdir(boardDir, { recursive: true });
   const out = path.join(boardDir, "index.html");
   await writeFile(out, html, "utf8");
 
-  const critical = flags.filter((f) => f.severity === "critical").length;
-  const warning = flags.length - critical;
-
-  console.log(`Mission control board → ${path.relative(root, out)}`);
-  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-  console.log(
-    `  ${plural(projects.length, "project")} · ${plural(collection.length, "collection piece")} · ` +
-      `${plural(inquiries.length, "inquiry", "inquiries")} · ${critical} critical, ${warning} warning`,
-  );
-  if (malformed) console.log(`  ${malformed} unreadable line(s) in the inquiry log were skipped`);
+  return {
+    out,
+    stats: {
+      projects: projects.length,
+      collection: collection.length,
+      inquiries: inquiries.length,
+      malformed,
+      jobs: jobs.jobs.length,
+      openJobs: jobs.open.length,
+      overdueTodos: todos.overdue.length,
+      legalDueSoon: legal.dueSoon.length,
+      critical: flags.filter((f) => f.severity === "critical").length,
+      warning: flags.filter((f) => f.severity === "warning").length,
+      seeded: operating.seeded,
+      errors: operating.errors,
+    },
+  };
 }
 
-main().catch((err) => {
-  console.error(err.message ?? err);
-  process.exitCode = 1;
-});
+export function reportBuild({ out, stats }) {
+  const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+
+  console.log(`Mission control board → ${path.relative(root, out)}`);
+  console.log(
+    `  ${n(stats.jobs, "job")} (${stats.openJobs} open) · ${n(stats.overdueTodos, "overdue to-do")} · ` +
+      `${n(stats.legalDueSoon, "legal filing")} inside 30 days`,
+  );
+  console.log(
+    `  ${n(stats.projects, "project")} · ${n(stats.collection, "collection piece")} · ` +
+      `${n(stats.inquiries, "inquiry", "inquiries")} · ${stats.critical} critical, ${stats.warning} warning`,
+  );
+  if (stats.seeded.length) console.log(`  seeded starter data: ${stats.seeded.join(", ")}`);
+  if (stats.malformed) console.log(`  ${n(stats.malformed, "unreadable line")} in the inquiry log skipped`);
+  for (const error of stats.errors) console.log(`  data problem: ${error}`);
+}
+
+const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
+  buildBoard()
+    .then(reportBuild)
+    .catch((err) => {
+      console.error(err.message ?? err);
+      process.exitCode = 1;
+    });
+}
