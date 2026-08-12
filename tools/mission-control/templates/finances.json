@@ -1,0 +1,43 @@
+{
+  "_readme": "The studio ledger: money that actually moved. Job payment schedules live in jobs.json — those are what you are owed; this file is what landed. Categories are free text, but keep them consistent so the breakdown stays useful. Set \"sample\" to false once the example rows are gone.",
+  "sample": true,
+  "currency": "USD",
+  "fiscalYear": 2026,
+  "openingBalance": 18400,
+  "income": [
+    { "date": "2026-01-22", "source": "Modern Dark — balance", "category": "Finishing services", "amount": 9200, "jobId": null },
+    { "date": "2026-02-14", "source": "Nysa Botanica — phase two", "category": "Finishing services", "amount": 14600, "jobId": null },
+    { "date": "2026-03-09", "source": "Amanda Pendant sale", "category": "Collection", "amount": 4000, "jobId": null },
+    { "date": "2026-03-27", "source": "FORM LA — balance", "category": "Finishing services", "amount": 11800, "jobId": null },
+    { "date": "2026-04-18", "source": "Colour consultation — Pasadena", "category": "Consultation", "amount": 1800, "jobId": null },
+    { "date": "2026-05-04", "source": "Clay & Calm — deposit", "category": "Finishing services", "amount": 4300, "jobId": "clay-and-calm" },
+    { "date": "2026-05-29", "source": "Clay & Calm — balance", "category": "Finishing services", "amount": 4300, "jobId": "clay-and-calm" },
+    { "date": "2026-06-24", "source": "Hillside Residence — deposit", "category": "Finishing services", "amount": 16975, "jobId": "hillside-residence" },
+    { "date": "2026-07-28", "source": "Hillside Residence — progress draw", "category": "Finishing services", "amount": 19400, "jobId": "hillside-residence" },
+    { "date": "2026-08-03", "source": "Sample board commission", "category": "Consultation", "amount": 950, "jobId": null }
+  ],
+  "expenses": [
+    { "date": "2026-01-15", "vendor": "Portola Paints", "category": "Materials", "amount": 2240, "jobId": null, "notes": "" },
+    { "date": "2026-01-31", "vendor": "State of California", "category": "Legal & professional", "amount": 800, "jobId": null, "notes": "Annual LLC franchise tax" },
+    { "date": "2026-02-08", "vendor": "Hartley & Pine LLP", "category": "Legal & professional", "amount": 1450, "jobId": null, "notes": "Commercial contract template review" },
+    { "date": "2026-02-20", "vendor": "Meoded Paint", "category": "Materials", "amount": 1680, "jobId": null, "notes": "" },
+    { "date": "2026-03-02", "vendor": "Hiscox", "category": "Insurance", "amount": 2160, "jobId": null, "notes": "General liability, annual premium" },
+    { "date": "2026-03-18", "vendor": "Subcontract crew", "category": "Labour", "amount": 5400, "jobId": null, "notes": "" },
+    { "date": "2026-04-06", "vendor": "Vercel", "category": "Software & web", "amount": 240, "jobId": null, "notes": "" },
+    { "date": "2026-04-22", "vendor": "Ruiz Bookkeeping", "category": "Legal & professional", "amount": 900, "jobId": null, "notes": "Q1 books and 2025 return prep" },
+    { "date": "2026-05-06", "vendor": "Portola Paints", "category": "Materials", "amount": 620, "jobId": "clay-and-calm" },
+    { "date": "2026-05-19", "vendor": "Van lease", "category": "Vehicle", "amount": 780, "jobId": null, "notes": "" },
+    { "date": "2026-06-28", "vendor": "Portola Paints", "category": "Materials", "amount": 3120, "jobId": "hillside-residence" },
+    { "date": "2026-07-02", "vendor": "Meoded Paint", "category": "Materials", "amount": 890, "jobId": "hillside-residence" },
+    { "date": "2026-07-08", "vendor": "Sunbelt Rentals", "category": "Equipment", "amount": 740, "jobId": "hillside-residence" },
+    { "date": "2026-07-14", "vendor": "Hartley & Pine LLP", "category": "Legal & professional", "amount": 2200, "jobId": null, "notes": "Trademark filing for the wordmark" },
+    { "date": "2026-07-31", "vendor": "Subcontract crew", "category": "Labour", "amount": 9600, "jobId": "hillside-residence" },
+    { "date": "2026-08-04", "vendor": "Ruiz Bookkeeping", "category": "Legal & professional", "amount": 900, "jobId": null, "notes": "Q2 books" }
+  ],
+  "invoices": [
+    { "number": "BAA-2026-014", "client": "Hillside Residence", "jobId": "hillside-residence", "issued": "2026-08-28", "due": "2026-09-05", "amount": 12125, "status": "draft" },
+    { "number": "BAA-2026-013", "client": "La Vida Restaurant Group", "jobId": "la-vida-phase-two", "issued": "2026-08-05", "due": "2026-08-20", "amount": 8220, "status": "sent" },
+    { "number": "BAA-2026-012", "client": "Hillside Residence", "jobId": "hillside-residence", "issued": "2026-07-21", "due": "2026-07-28", "amount": 19400, "status": "paid" },
+    { "number": "BAA-2026-011", "client": "Pasadena consultation", "jobId": null, "issued": "2026-06-30", "due": "2026-07-15", "amount": 1800, "status": "overdue" }
+  ]
+}

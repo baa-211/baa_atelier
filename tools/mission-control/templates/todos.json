@@ -1,0 +1,126 @@
+{
+  "_readme": "Everything with a date on it. Status: open | doing | blocked | done. Priority: high | medium | low. Link an item to a job or a legal obligation with \"link\": { \"kind\": \"job\" | \"legal\" | \"finance\", \"id\": \"<id from that file>\" } and the board will show the connection.",
+  "sample": true,
+  "todos": [
+    {
+      "id": "t-001",
+      "title": "Chase the Pasadena consultation invoice",
+      "due": "2026-07-15",
+      "owner": "Baha",
+      "priority": "high",
+      "status": "open",
+      "link": { "kind": "finance", "id": "BAA-2026-011" },
+      "notes": "Invoice BAA-2026-011, $1,800, now past due. Second reminder."
+    },
+    {
+      "id": "t-002",
+      "title": "Confirm night-access badges for La Vida",
+      "due": "2026-08-25",
+      "owner": "Deniz",
+      "priority": "medium",
+      "status": "open",
+      "link": { "kind": "job", "id": "la-vida-phase-two" },
+      "notes": "Needed two weeks before the 8 September mobilisation."
+    },
+    {
+      "id": "t-003",
+      "title": "Follow up on the hotel lobby quote",
+      "due": "2026-08-18",
+      "owner": "Baha",
+      "priority": "high",
+      "status": "open",
+      "link": { "kind": "job", "id": "sunter-hotel-lobby" },
+      "notes": "$62,000 open quote. Designer asked about a limewash alternative, so send a price for both."
+    },
+    {
+      "id": "t-004",
+      "title": "Book the Hillside client walkthrough",
+      "due": "2026-08-15",
+      "owner": "Baha",
+      "priority": "high",
+      "status": "doing",
+      "link": { "kind": "job", "id": "hillside-residence" },
+      "notes": "Walkthrough is pencilled for 8/22. Confirm the time and send the punch-list template."
+    },
+    {
+      "id": "t-005",
+      "title": "Pay federal estimated tax, Q3",
+      "due": "2026-09-15",
+      "owner": "Baha",
+      "priority": "high",
+      "status": "open",
+      "link": { "kind": "legal", "id": "estimated-tax-q3" },
+      "notes": "Ask Ruiz Bookkeeping for the figure by 9/5."
+    },
+    {
+      "id": "t-006",
+      "title": "Order Roman Clay for the powder room",
+      "due": "2026-08-14",
+      "owner": "Marco",
+      "priority": "medium",
+      "status": "open",
+      "link": { "kind": "job", "id": "hillside-residence" },
+      "notes": "Two pails, plus tinting. Portola lead time is about a week."
+    },
+    {
+      "id": "t-007",
+      "title": "Collect W-9s from the subcontract crew",
+      "due": "2026-09-30",
+      "owner": "Baha",
+      "priority": "medium",
+      "status": "open",
+      "link": { "kind": "legal", "id": "form-1099-nec" },
+      "notes": "Do it now rather than in January. Two of the three are still missing."
+    },
+    {
+      "id": "t-008",
+      "title": "Confirm the current BOI reporting position",
+      "due": "2026-08-29",
+      "owner": "Baha",
+      "priority": "medium",
+      "status": "open",
+      "link": { "kind": "legal", "id": "fincen-boi" },
+      "notes": "The rule moved in 2025. Get it in writing from Hartley & Pine so it is settled either way."
+    },
+    {
+      "id": "t-009",
+      "title": "Photograph the Hillside stair hall for the portfolio",
+      "due": "2026-09-04",
+      "owner": "Baha",
+      "priority": "low",
+      "status": "open",
+      "link": { "kind": "job", "id": "hillside-residence" },
+      "notes": "Shot on 8/4, but the light was flat. Reshoot after the final seal."
+    },
+    {
+      "id": "t-010",
+      "title": "Renew commercial auto policy",
+      "due": "2026-11-08",
+      "owner": "Baha",
+      "priority": "low",
+      "status": "open",
+      "link": null,
+      "notes": "Get two competing quotes this time."
+    },
+    {
+      "id": "t-011",
+      "title": "Send the La Vida deposit invoice",
+      "due": "2026-08-05",
+      "owner": "Baha",
+      "priority": "high",
+      "status": "done",
+      "link": { "kind": "job", "id": "la-vida-phase-two" },
+      "notes": "Sent 8/5, due 8/20."
+    },
+    {
+      "id": "t-012",
+      "title": "File the trademark application for the wordmark",
+      "due": "2026-07-14",
+      "owner": "Hartley & Pine",
+      "priority": "medium",
+      "status": "done",
+      "link": null,
+      "notes": "Filed 7/14. Expect an examiner response in roughly three months."
+    }
+  ]
+}

@@ -37,6 +37,9 @@ yarn-error.log*
 # raw source assets (originals, PDFs, scratch scripts — not shipped)
 /_assets_raw
 
+# mission control board: generated dashboard + local inquiry log (never shipped)
+/.mission-control
+
 # vercel
 .vercel
 

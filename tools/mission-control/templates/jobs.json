@@ -1,0 +1,133 @@
+{
+  "_readme": "Active and recent jobs. Copied here on first run — edit freely, this file is yours. Set \"sample\" to false once you have replaced the example jobs with real ones. Status: lead | quoted | scheduled | in-progress | punch-list | complete | on-hold.",
+  "sample": true,
+  "currency": "USD",
+  "jobs": [
+    {
+      "id": "hillside-residence",
+      "name": "Hillside Residence",
+      "client": "Marguerite Vaillant",
+      "contact": "m.vaillant@studiovaillant.com · (310) 555-0182",
+      "site": "Beverly Hills, CA",
+      "projectSlug": null,
+      "status": "in-progress",
+      "priority": "high",
+      "contractValue": 48500,
+      "startDate": "2026-07-06",
+      "targetDate": "2026-08-28",
+      "finishes": ["Roman Clay", "Limewash"],
+      "crew": ["Baha", "Deniz", "Marco"],
+      "areas": [
+        { "name": "Entry & stair hall", "sqft": 540, "finish": "Roman Clay", "status": "complete" },
+        { "name": "Living room", "sqft": 780, "finish": "Roman Clay", "status": "complete" },
+        { "name": "Primary bedroom", "sqft": 420, "finish": "Limewash", "status": "in-progress" },
+        { "name": "Powder room", "sqft": 90, "finish": "Marmorino", "status": "not-started" }
+      ],
+      "milestones": [
+        { "label": "Contract signed", "date": "2026-06-20", "done": true },
+        { "label": "Deposit received", "date": "2026-06-24", "done": true },
+        { "label": "Substrate prep complete", "date": "2026-07-10", "done": true },
+        { "label": "Second coat, main floor", "date": "2026-08-02", "done": true },
+        { "label": "Client walkthrough", "date": "2026-08-22", "done": false },
+        { "label": "Final seal & handover", "date": "2026-08-28", "done": false }
+      ],
+      "payments": [
+        { "label": "Deposit (35%)", "amount": 16975, "date": "2026-06-24", "status": "paid" },
+        { "label": "Progress draw (40%)", "amount": 19400, "date": "2026-07-28", "status": "paid" },
+        { "label": "Final (25%)", "amount": 12125, "date": "2026-09-05", "status": "due" }
+      ],
+      "costs": [
+        { "label": "Portola Roman Clay", "amount": 3120, "date": "2026-06-28" },
+        { "label": "Meoded Marmorino", "amount": 890, "date": "2026-07-02" },
+        { "label": "Subcontract labour", "amount": 9600, "date": "2026-07-31" },
+        { "label": "Scaffold rental", "amount": 740, "date": "2026-07-08" }
+      ],
+      "notes": "Client is sensitive to dust, so keep containment up through the powder room phase. Stair hall photographed on 8/4 for the portfolio."
+    },
+    {
+      "id": "la-vida-phase-two",
+      "name": "La Vida, Phase Two",
+      "client": "La Vida Restaurant Group",
+      "contact": "ops@lavidagroup.example",
+      "site": "Los Angeles, CA",
+      "projectSlug": "la-vida",
+      "status": "scheduled",
+      "priority": "medium",
+      "contractValue": 27400,
+      "startDate": "2026-09-08",
+      "targetDate": "2026-10-02",
+      "finishes": ["Limestone Plaster"],
+      "crew": ["Baha", "Deniz"],
+      "areas": [
+        { "name": "Private dining room", "sqft": 610, "finish": "Limestone Plaster", "status": "not-started" },
+        { "name": "Bar surround", "sqft": 180, "finish": "Limestone Plaster", "status": "not-started" }
+      ],
+      "milestones": [
+        { "label": "Proposal accepted", "date": "2026-07-30", "done": true },
+        { "label": "Deposit invoice sent", "date": "2026-08-05", "done": true },
+        { "label": "Mobilise on site", "date": "2026-09-08", "done": false },
+        { "label": "Handover", "date": "2026-10-02", "done": false }
+      ],
+      "payments": [
+        { "label": "Deposit (30%)", "amount": 8220, "date": "2026-08-20", "status": "due" },
+        { "label": "Balance", "amount": 19180, "date": "2026-10-09", "status": "scheduled" }
+      ],
+      "costs": [],
+      "notes": "Restaurant stays open, so all work is 11pm to 6am. Confirm night-access badges two weeks out."
+    },
+    {
+      "id": "sunter-hotel-lobby",
+      "name": "Boutique Hotel Lobby",
+      "client": "Sunter Interiors",
+      "contact": "adele@sunterinteriors.com",
+      "site": "Los Angeles, CA",
+      "projectSlug": null,
+      "status": "quoted",
+      "priority": "high",
+      "contractValue": 62000,
+      "startDate": null,
+      "targetDate": null,
+      "finishes": ["Roman Clay", "Chemically aged mirror"],
+      "crew": [],
+      "areas": [
+        { "name": "Lobby walls", "sqft": 1450, "finish": "Roman Clay", "status": "not-started" },
+        { "name": "Reception niche", "sqft": 120, "finish": "Aged mirror", "status": "not-started" }
+      ],
+      "milestones": [
+        { "label": "Site visit", "date": "2026-07-26", "done": true },
+        { "label": "Quote issued", "date": "2026-08-04", "done": true },
+        { "label": "Decision expected", "date": "2026-08-20", "done": false }
+      ],
+      "payments": [],
+      "costs": [{ "label": "Sample boards", "amount": 310, "date": "2026-07-24" }],
+      "notes": "Biggest open quote. Follow up 8/18 if there is no word. Designer asked about a limewash alternative at a lower price point."
+    },
+    {
+      "id": "clay-and-calm",
+      "name": "Clay & Calm Feature Wall",
+      "client": "Private client",
+      "contact": "",
+      "site": "San Diego, CA",
+      "projectSlug": "roman-clay",
+      "status": "complete",
+      "priority": "low",
+      "contractValue": 8600,
+      "startDate": "2026-05-11",
+      "targetDate": "2026-05-22",
+      "finishes": ["Roman Clay"],
+      "crew": ["Baha"],
+      "areas": [{ "name": "Living room feature wall", "sqft": 260, "finish": "Roman Clay", "status": "complete" }],
+      "milestones": [
+        { "label": "Deposit received", "date": "2026-05-04", "done": true },
+        { "label": "Handover", "date": "2026-05-22", "done": true },
+        { "label": "Final payment cleared", "date": "2026-05-29", "done": true }
+      ],
+      "payments": [
+        { "label": "Deposit (50%)", "amount": 4300, "date": "2026-05-04", "status": "paid" },
+        { "label": "Balance", "amount": 4300, "date": "2026-05-29", "status": "paid" }
+      ],
+      "costs": [{ "label": "Portola Roman Clay", "amount": 620, "date": "2026-05-06" }],
+      "notes": "Shot for the portfolio. Client has referred two neighbours."
+    }
+  ]
+}
