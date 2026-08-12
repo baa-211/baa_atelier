@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { MaskHeading } from "@/components/motion/mask-heading";
-import { site } from "@/content/site";
+import { getSite } from "@/content/store";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,7 +11,9 @@ export const metadata: Metadata = {
     "Baha Irs is the designer, builder, and craftsman behind baa atelier. Thoughtful design, handcrafted finishes, and material-driven craftsmanship.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const site = await getSite();
+
   return (
     <section className="mx-auto max-w-[1500px] px-5 pb-28 pt-32 sm:px-8 sm:pb-36 sm:pt-44">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

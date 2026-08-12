@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import type { Project } from "@/content/projects";
+import type { Project } from "@/content/types";
 
 /**
  * Editorial project card: image with a slow zoom + title overlay on the

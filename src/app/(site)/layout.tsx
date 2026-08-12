@@ -1,33 +1,11 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Hanken_Grotesk, Sacramento } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
+import { fontVariables } from "../fonts";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { FloatingCta } from "@/components/floating-cta";
-import { site } from "@/content/site";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const sacramento = Sacramento({
-  variable: "--font-script",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-});
+import { getSite } from "@/content/store";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atelierbaa.com"),
@@ -58,19 +36,18 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-export default function RootLayout({
+export default async function SiteLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const site = await getSite();
+
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${hanken.variable} ${sacramento.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="grain min-h-full bg-paper text-ink">
         <SmoothScroll>
-          <Nav nav={site.nav} />
+          <Nav nav={site.nav} site={site} />
           <main>{children}</main>
-          <Footer />
+          <Footer site={site} />
           <FloatingCta />
         </SmoothScroll>
       </body>

@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { useRef } from "react";
-import { site } from "@/content/site";
+import type { SiteContent } from "@/content/types";
 
-export function Hero() {
+export function Hero({ site }: { site: SiteContent }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({

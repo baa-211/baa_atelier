@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { SectionLabel } from "@/components/section-label";
-import { projectsByCategory, type ProjectCategory } from "@/content/projects";
+import { projectsByCategory } from "@/content/store";
+import type { ProjectCategory } from "@/content/types";
 
-export function ProjectsPreview({
+export async function ProjectsPreview({
   category,
   kicker,
   viewAllHref,
@@ -14,7 +15,7 @@ export function ProjectsPreview({
   viewAllHref: string;
   limit?: number;
 }) {
-  const items = projectsByCategory(category).slice(0, limit);
+  const items = (await projectsByCategory(category)).slice(0, limit);
 
   return (
     <section className="bg-paper">

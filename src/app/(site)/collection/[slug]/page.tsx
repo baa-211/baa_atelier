@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collection, getPiece } from "@/content/collection";
+import { getCollection, getPiece, getSite } from "@/content/store";
 import { PieceGallery } from "@/components/collection/piece-gallery";
 import { Reveal } from "@/components/motion/reveal";
-import { site } from "@/content/site";
 
-export function generateStaticParams() {
-  return collection.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getCollection()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const piece = getPiece(slug);
+  const piece = await getPiece(slug);
   if (!piece) return {};
   return {
     title: piece.title,
@@ -31,7 +30,7 @@ export default async function PiecePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const piece = getPiece(slug);
+  const [piece, site] = await Promise.all([getPiece(slug), getSite()]);
   if (!piece) notFound();
 
   const inquireSubject = encodeURIComponent(`Collection inquiry: ${piece.title}`);

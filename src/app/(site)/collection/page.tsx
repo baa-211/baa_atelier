@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBand } from "@/components/cta-band";
-import { collection } from "@/content/collection";
+import { getCollection } from "@/content/store";
 
 export const metadata: Metadata = {
   title: "Collection",
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "Rare finds, collectible pieces, and curated objects. Art, furniture, lighting, and vessels offered by baa atelier.",
 };
 
-export default function CollectionPage() {
+export default async function CollectionPage() {
+  const collection = await getCollection();
+
   return (
     <>
       <PageHeader

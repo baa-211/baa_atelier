@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Banner } from "@/components/banner";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
-import { site } from "@/content/site";
+import { getSite } from "@/content/store";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,7 +10,9 @@ export const metadata: Metadata = {
     "Start a project with baa atelier for residential, commercial, or a custom commission work. Istanbul · Los Angeles · San Diego.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSite();
+
   return (
     <>
       <Banner

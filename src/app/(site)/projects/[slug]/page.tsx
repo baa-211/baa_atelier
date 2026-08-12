@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { projects, getProject } from "@/content/projects";
+import { getProjects, getProject } from "@/content/store";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { Reveal } from "@/components/motion/reveal";
 import { MaskHeading } from "@/components/motion/mask-heading";
 import { CtaBand } from "@/components/cta-band";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return {};
   return {
     title: project.title,
@@ -33,7 +33,7 @@ export default async function ProjectDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const [project, projects] = await Promise.all([getProject(slug), getProjects()]);
   if (!project) notFound();
 
   const idx = projects.findIndex((p) => p.slug === slug);

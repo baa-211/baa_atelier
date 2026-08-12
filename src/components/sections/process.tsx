@@ -1,8 +1,10 @@
 import { Reveal } from "@/components/motion/reveal";
 import { SectionLabel } from "@/components/section-label";
-import { processSteps } from "@/content/services";
+import { getServices } from "@/content/store";
 
-export function Process() {
+export async function Process() {
+  const { processSteps } = await getServices();
+
   return (
     <section className="bg-paper">
       <div className="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32">

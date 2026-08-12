@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { MaskHeading } from "@/components/motion/mask-heading";
-import { site } from "@/content/site";
+import { getSite } from "@/content/store";
 
 /**
  * Strong, repeatable conversion band that drops between content sections to keep
  * a clear path to "Start a project" in front of the visitor.
  */
-export function CtaBand({
+export async function CtaBand({
   kicker = "Let's work together",
   titleLines,
   body,
@@ -22,6 +22,8 @@ export function CtaBand({
   secondary?: { label: string; href: string };
   variant?: "ink" | "sage" | "paper";
 }) {
+  const site = await getSite();
+
   const styles = {
     ink: { bg: "bg-ink", text: "text-paper", sub: "text-paper/70", kick: "text-sage-soft" },
     sage: { bg: "bg-sage-deep", text: "text-paper", sub: "text-paper/75", kick: "text-sage-soft" },

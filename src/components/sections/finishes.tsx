@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
-import { finishes } from "@/content/services";
+import { getServices } from "@/content/store";
 
-export function Finishes() {
+export async function Finishes() {
+  const { finishes } = await getServices();
+
   return (
     <section className="bg-paper">
       <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-24">

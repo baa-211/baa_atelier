@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { sendInquiry, type ContactState } from "@/app/contact/actions";
+import { sendInquiry, type ContactState } from "@/app/(site)/contact/actions";
 
 const projectTypes = ["Commercial", "Residential", "Custom"];
 

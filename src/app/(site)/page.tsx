@@ -6,11 +6,14 @@ import { Process } from "@/components/sections/process";
 import { ProjectsPreview } from "@/components/sections/projects-preview";
 import { Banner } from "@/components/banner";
 import { CtaBand } from "@/components/cta-band";
+import { getSite } from "@/content/store";
 
-export default function Home() {
+export default async function Home() {
+  const site = await getSite();
+
   return (
     <>
-      <Hero />
+      <Hero site={site} />
 
       {/* what we do */}
       <Intro />

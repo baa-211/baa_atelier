@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Wordmark } from "@/components/wordmark";
-import type { NavItem } from "@/content/site";
-import { site } from "@/content/site";
+import type { NavItem, SiteContent } from "@/content/types";
 
-export function Nav({ nav }: { nav: readonly NavItem[] }) {
+export function Nav({ nav, site }: { nav: readonly NavItem[]; site: SiteContent }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 

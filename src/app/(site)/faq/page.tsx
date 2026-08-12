@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { FaqAccordion, type Faq } from "@/components/faq-accordion";
-import { site } from "@/content/site";
+import { getSite } from "@/content/store";
+import type { SiteContent } from "@/content/types";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     "Frequently asked questions about baa atelier's finishes, process, materials, and commissions.",
 };
 
-const faqs: Faq[] = [
+const buildFaqs = (site: SiteContent): Faq[] => [
   {
     q: "What kinds of finishes do you offer?",
     a: "Roman clay, limewash, lime and Venetian plaster, and Marmorino Tintoretto, applied to feature walls, full interiors, ceilings, and architectural surfaces. Every finish is hand-troweled and tuned to the light and texture of the space.",
@@ -41,7 +42,9 @@ const faqs: Faq[] = [
   },
 ];
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const faqs = buildFaqs(await getSite());
+
   return (
     <>
       <PageHeader

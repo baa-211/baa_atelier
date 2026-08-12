@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ProjectCard } from "@/components/project-card";
-import { projectsByCategory } from "@/content/projects";
+import { projectsByCategory } from "@/content/store";
 
 export const metadata: Metadata = {
   title: "Commercial Projects",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     "Commercial finishes by baa atelier for studios, storefronts, and hospitality spaces in Roman clay, limestone plaster, and Marmorino.",
 };
 
-export default function CommercialPage() {
-  const items = projectsByCategory("commercial");
+export default async function CommercialPage() {
+  const items = await projectsByCategory("commercial");
   return (
     <>
       <PageHeader

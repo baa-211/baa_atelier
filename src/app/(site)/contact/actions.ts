@@ -1,7 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import { site } from "@/content/site";
+import { getSite } from "@/content/store";
 
 export type ContactState = {
   ok: boolean;
@@ -42,6 +42,7 @@ export async function sendInquiry(
     .filter(Boolean)
     .join("\n");
 
+  const site = await getSite();
   const apiKey = process.env.RESEND_API_KEY;
 
   // Graceful fallback: without a configured key, log server-side so the form

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { site } from "@/content/site";
+import type { SiteContent } from "@/content/types";
 
-export function Footer() {
+export function Footer({ site }: { site: SiteContent }) {
   const pathname = usePathname();
   const showCta = pathname !== "/contact";
   return (

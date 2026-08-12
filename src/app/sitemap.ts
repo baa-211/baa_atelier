@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/content/projects";
-import { collection } from "@/content/collection";
+import { getCollection, getProjects } from "@/content/store";
 
 const BASE = "https://atelierbaa.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [projects, collection] = await Promise.all([getProjects(), getCollection()]);
+
   const staticRoutes = [
     "",
     "/projects",

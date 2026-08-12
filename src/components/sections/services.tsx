@@ -2,9 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionLabel } from "@/components/section-label";
-import { offerings } from "@/content/services";
+import { getServices } from "@/content/store";
 
-export function Services() {
+export async function Services() {
+  const { offerings } = await getServices();
+
   return (
     <section id="services" className="scroll-mt-24 bg-paper-deep">
       <div className="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32">
