@@ -2,6 +2,7 @@
 
 import { Resend } from "resend";
 import { site } from "@/content/site";
+import { recordInquiry } from "@/lib/inquiry-log";
 
 export type ContactState = {
   ok: boolean;
@@ -42,12 +43,24 @@ export async function sendInquiry(
     .filter(Boolean)
     .join("\n");
 
+  // Captured locally for the mission control board (`npm run board`).
+  const record = {
+    at: new Date().toISOString(),
+    name,
+    email,
+    phone: phone || undefined,
+    location: location || undefined,
+    types,
+    message: message || undefined,
+  };
+
   const apiKey = process.env.RESEND_API_KEY;
 
   // Graceful fallback: without a configured key, log server-side so the form
   // is fully functional in development and never blocks a visitor.
   if (!apiKey) {
     console.log("[contact] New inquiry (RESEND_API_KEY not set):\n" + summary);
+    await recordInquiry({ ...record, delivered: false });
     return {
       ok: true,
       message: "Thank you. Your inquiry has been received, and Baha will be in touch shortly.",
@@ -64,12 +77,14 @@ export async function sendInquiry(
       subject: `New project inquiry from ${name}`,
       text: summary,
     });
+    await recordInquiry({ ...record, delivered: true });
     return {
       ok: true,
       message: "Thank you. Your inquiry has been sent, and Baha will be in touch shortly.",
     };
   } catch (err) {
     console.error("[contact] Resend error:", err);
+    await recordInquiry({ ...record, delivered: false });
     return {
       ok: false,
       message: `Something went wrong sending your message. Please email ${site.email} directly.`,
