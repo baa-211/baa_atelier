@@ -86,7 +86,7 @@ export function brandView({ brand, site }) {
 
     <section class="card" aria-labelledby="logos-heading">
       <h2 class="card__title" id="logos-heading">Logos</h2>
-      <p class="card__sub">Every mark in <code>public/brand</code>, embedded here at full resolution</p>
+      <p class="card__sub">Every mark in <code>public/brand</code>, embedded so this page stays portable. Larger files are shown downscaled; the originals in the repo are untouched.</p>
       <div class="logos">
         ${brand.logos
           .map(
@@ -97,7 +97,7 @@ export function brandView({ brand, site }) {
               <strong>${esc(logo.file)}</strong>
               <span class="muted">${esc(LOGO_USE[logo.file] ?? "Brand mark.")}</span>
               <code>${esc(logo.path)}</code>
-              <span class="muted">${kb(logo.bytes)}</span>
+              <span class="muted">${kb(logo.bytes)} source${logo.scaled ? ", shown downscaled" : ""}</span>
             </figcaption>
           </figure>`,
           )

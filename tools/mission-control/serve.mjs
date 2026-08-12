@@ -100,8 +100,9 @@ await rebuild();
 for (const target of WATCHED) {
   try {
     watch(target, { recursive: true }, (_event, file) => {
-      // The board writes its own output here; rebuilding on that would loop.
-      if (file && (file === "index.html" || file.endsWith(".html"))) return;
+      // The board writes its own output and thumbnail cache here; rebuilding on
+      // either would loop.
+      if (file && (file.endsWith(".html") || file.split(path.sep)[0] === "cache")) return;
       scheduleRebuild(`a change in ${path.relative(root, target)}${file ? `/${file}` : ""}`);
     });
   } catch {

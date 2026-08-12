@@ -14,6 +14,8 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+import { thumbnail, closeBrowser } from "./thumbnails.mjs";
+
 export const DATA_FILES = ["jobs.json", "finances.json", "legal.json", "todos.json"];
 
 async function readJson(file) {
@@ -109,26 +111,28 @@ function parseFonts(layout) {
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml" };
 
-async function embedLogos(brandDir) {
+async function embedLogos(brandDir, cacheDir) {
   if (!existsSync(brandDir)) return [];
   const files = (await readdir(brandDir)).filter((f) => MIME[path.extname(f).toLowerCase()]).sort();
 
-  return Promise.all(
-    files.map(async (file) => {
-      const full = path.join(brandDir, file);
-      const bytes = await readFile(full);
-      const ext = path.extname(file).toLowerCase();
-      return {
-        file,
-        path: `public/brand/${file}`,
-        bytes: bytes.length,
-        dataUri: `data:${MIME[ext]};base64,${bytes.toString("base64")}`,
-      };
-    }),
-  );
+  const logos = [];
+  for (const file of files) {
+    const full = path.join(brandDir, file);
+    const thumb = await thumbnail({ file: full, mime: MIME[path.extname(file).toLowerCase()], cacheDir });
+    logos.push({
+      file,
+      path: `public/brand/${file}`,
+      bytes: thumb.bytes,
+      scaled: thumb.scaled,
+      dataUri: thumb.dataUri,
+    });
+  }
+
+  await closeBrowser();
+  return logos;
 }
 
-export async function loadBrand(root) {
+export async function loadBrand(root, cacheDir) {
   const css = await readFile(path.join(root, "src/app/globals.css"), "utf8");
   const layout = await readFile(path.join(root, "src/app/layout.tsx"), "utf8");
 
@@ -143,7 +147,7 @@ export async function loadBrand(root) {
     easing: theme.easing,
     typeScale: parseTypeScale(css),
     fonts: parseFonts(layout),
-    logos: await embedLogos(path.join(root, "public/brand")),
+    logos: await embedLogos(path.join(root, "public/brand"), cacheDir),
     metaTitle: metaTitle?.[1] ?? "",
     metaDescription: metaDescription?.[1] ?? "",
     keywords: keywords

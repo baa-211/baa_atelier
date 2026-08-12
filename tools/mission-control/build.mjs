@@ -30,6 +30,7 @@ const publicDir = path.join(root, "public");
 export const boardDir = path.resolve(root, process.env.INQUIRY_LOG_DIR ?? ".mission-control");
 const dataDir = path.join(boardDir, "data");
 const templateDir = path.join(here, "templates");
+const cacheDir = path.join(boardDir, "cache");
 
 /* ---------------------------------------------------------------- content */
 
@@ -192,7 +193,7 @@ export async function buildBoard({ live = false } = {}) {
   const [{ entries: inquiries, malformed }, operating, brand] = await Promise.all([
     loadInquiries(),
     loadOperatingData({ dataDir, templateDir }),
-    loadBrand(root),
+    loadBrand(root, cacheDir),
   ]);
 
   const flags = checkContent({ projects, collection, offerings, finishes: finishesList, processSteps });
