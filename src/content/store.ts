@@ -9,7 +9,8 @@
  * without a database, and so every change is a reviewable diff in git.
  */
 
-import { readFile, writeFile, rename } from "node:fs/promises";
+import { access, readFile, writeFile, rename } from "node:fs/promises";
+import { constants } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type {
@@ -80,13 +81,16 @@ export async function writeContent<K extends ContentKey>(
   await rename(tmp, target);
 }
 
-/** True when the content directory is writable (it is not on Vercel). */
+/**
+ * True when the content directory is writable (it is not on Vercel).
+ *
+ * Checked with `access`, never by writing a probe file: the content directory
+ * lives under `src/`, which the dev server watches, and touching it on every
+ * admin request would trigger a recompile mid-render.
+ */
 export async function isContentWritable(): Promise<boolean> {
-  const probe = path.join(contentDir, `.write-probe-${process.pid}`);
   try {
-    await writeFile(probe, "", "utf8");
-    const { unlink } = await import("node:fs/promises");
-    await unlink(probe);
+    await access(contentDir, constants.W_OK);
     return true;
   } catch {
     return false;

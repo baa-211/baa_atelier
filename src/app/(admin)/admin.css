@@ -1,0 +1,143 @@
+/* ------------------------------------------------------------------ *
+   Studio admin controls
+
+   The admin is a working tool, not an editorial page: denser type, visible
+   field borders, obvious focus. It borrows the atelier palette from
+   globals.css so it still feels like part of the studio.
+ * ------------------------------------------------------------------ */
+
+.adm-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-bottom: 0.4rem;
+}
+
+.adm-hint {
+  font-size: 0.78rem;
+  color: var(--color-ink-faint);
+  margin-top: 0.35rem;
+}
+
+.adm-input,
+.adm-textarea,
+.adm-select {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  border-radius: 0.5rem;
+  background: var(--color-paper-card);
+  color: var(--color-ink);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-family: var(--font-sans);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.adm-textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.adm-input:focus,
+.adm-textarea:focus,
+.adm-select:focus {
+  outline: none;
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 22%, transparent);
+}
+
+.adm-input::placeholder,
+.adm-textarea::placeholder {
+  color: color-mix(in srgb, var(--color-ink-faint) 75%, transparent);
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.adm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.adm-btn-primary:not(:disabled):hover {
+  background: var(--color-sage-deep);
+}
+
+.adm-btn-ghost {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  color: var(--color-ink);
+  background: transparent;
+}
+.adm-btn-ghost:not(:disabled):hover {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+
+.adm-btn-danger {
+  border-color: color-mix(in srgb, #a33b2a 40%, transparent);
+  color: #8f3121;
+  background: transparent;
+}
+.adm-btn-danger:not(:disabled):hover {
+  background: color-mix(in srgb, #a33b2a 12%, transparent);
+}
+
+/* small square icon button used inside repeater rows */
+.adm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  background: var(--color-paper-card);
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.adm-icon-btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  color: var(--color-ink);
+}
+.adm-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.adm-card {
+  background: var(--color-paper-card);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+  border-radius: 0.85rem;
+}
+
+.adm-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
