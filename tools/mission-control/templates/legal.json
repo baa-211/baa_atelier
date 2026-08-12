@@ -1,0 +1,182 @@
+{
+  "_readme": "LLC compliance tracking. The obligations below are the ones that typically apply to a California LLC doing hands-on finishing work and selling goods — they are a starting checklist, NOT legal advice, and every date, fee, and threshold must be confirmed with your attorney or CPA before you rely on it. Fill in entity details, correct the due dates to your own filing calendar, and delete anything that does not apply.",
+  "sample": true,
+  "disclaimer": "General information for tracking purposes only. Not legal or tax advice. Confirm every date, fee, and threshold with a licensed professional in your state.",
+  "entity": {
+    "legalName": "BAA Atelier LLC",
+    "dba": "baa atelier",
+    "type": "Limited Liability Company",
+    "state": "California",
+    "formed": "2024-03-14",
+    "ein": "••-•••••••",
+    "sosNumber": "20241234567",
+    "registeredAgent": "Northwest Registered Agent",
+    "principalAddress": "Los Angeles, CA",
+    "fiscalYearEnd": "12-31",
+    "members": ["Baha Irs"],
+    "taxTreatment": "Single-member LLC, disregarded entity"
+  },
+  "obligations": [
+    {
+      "id": "ftb-3522",
+      "title": "Annual LLC franchise tax",
+      "authority": "California Franchise Tax Board",
+      "form": "FTB 3522",
+      "cadence": "annual",
+      "nextDue": "2027-04-15",
+      "lastFiled": "2026-01-31",
+      "fee": 800,
+      "notes": "The $800 minimum is owed every year the LLC is registered, whether or not it earned anything.",
+      "reference": "ftb.ca.gov — LLC franchise tax"
+    },
+    {
+      "id": "ftb-3536",
+      "title": "Estimated LLC fee",
+      "authority": "California Franchise Tax Board",
+      "form": "FTB 3536",
+      "cadence": "annual",
+      "nextDue": "2027-06-15",
+      "lastFiled": null,
+      "fee": 0,
+      "notes": "Only applies once California total income reaches $250,000. Confirm the current tier table before paying — the fee steps up with income.",
+      "reference": "ftb.ca.gov — LLC fee tiers"
+    },
+    {
+      "id": "ftb-568",
+      "title": "LLC return of income",
+      "authority": "California Franchise Tax Board",
+      "form": "Form 568",
+      "cadence": "annual",
+      "nextDue": "2027-04-15",
+      "lastFiled": "2026-04-10",
+      "fee": 0,
+      "notes": "Annual return for the LLC itself, separate from the franchise tax payment.",
+      "reference": "ftb.ca.gov — Form 568"
+    },
+    {
+      "id": "sos-llc-12",
+      "title": "Statement of Information",
+      "authority": "California Secretary of State",
+      "form": "LLC-12",
+      "cadence": "biennial",
+      "nextDue": "2028-03-31",
+      "lastFiled": "2026-03-19",
+      "fee": 20,
+      "notes": "Due within 90 days of formation, then every two years in the anniversary month. Late filing draws a $250 penalty.",
+      "reference": "bizfileonline.sos.ca.gov"
+    },
+    {
+      "id": "la-business-tax",
+      "title": "City business tax renewal",
+      "authority": "City of Los Angeles, Office of Finance",
+      "form": "Business Tax Registration Certificate",
+      "cadence": "annual",
+      "nextDue": "2027-02-28",
+      "lastFiled": "2026-02-24",
+      "fee": 0,
+      "notes": "Renewal window opens 1 January and closes 28 February. Small businesses may qualify for an exemption but still have to file.",
+      "reference": "finance.lacity.gov"
+    },
+    {
+      "id": "cdtfa-sales-tax",
+      "title": "Sales & use tax return",
+      "authority": "California Dept. of Tax & Fee Administration",
+      "form": "CDTFA-401",
+      "cadence": "quarterly",
+      "nextDue": "2026-10-31",
+      "lastFiled": "2026-07-28",
+      "fee": 0,
+      "notes": "Applies because the collection sells physical goods. Filing frequency is assigned by CDTFA — confirm yours.",
+      "reference": "cdtfa.ca.gov"
+    },
+    {
+      "id": "cslb-licence",
+      "title": "Contractor licence renewal (C-33)",
+      "authority": "Contractors State License Board",
+      "form": "Licence renewal",
+      "cadence": "biennial",
+      "nextDue": "2027-05-31",
+      "lastFiled": "2025-05-20",
+      "fee": 450,
+      "notes": "California requires a licence for work of $500 or more including materials. C-33 covers painting and decorating. Verify whether your plaster and specialty finish scopes fall under C-33 or another classification.",
+      "reference": "cslb.ca.gov"
+    },
+    {
+      "id": "workers-comp",
+      "title": "Workers' compensation policy",
+      "authority": "California Dept. of Industrial Relations",
+      "form": "Policy renewal",
+      "cadence": "annual",
+      "nextDue": "2027-01-15",
+      "lastFiled": "2026-01-15",
+      "fee": 3400,
+      "notes": "Required as soon as there is even one employee. Using subcontracted crew does not automatically remove the obligation — check their coverage and keep certificates on file.",
+      "reference": "dir.ca.gov"
+    },
+    {
+      "id": "estimated-tax-q3",
+      "title": "Federal estimated tax, Q3",
+      "authority": "Internal Revenue Service",
+      "form": "1040-ES",
+      "cadence": "quarterly",
+      "nextDue": "2026-09-15",
+      "lastFiled": "2026-06-15",
+      "fee": 0,
+      "notes": "Single-member LLC income flows to your personal return, so estimated payments are yours to make: 15 Apr, 15 Jun, 15 Sep, 15 Jan.",
+      "reference": "irs.gov — estimated taxes"
+    },
+    {
+      "id": "form-1099-nec",
+      "title": "Contractor 1099-NEC filings",
+      "authority": "Internal Revenue Service",
+      "form": "1099-NEC",
+      "cadence": "annual",
+      "nextDue": "2027-01-31",
+      "lastFiled": "2026-01-28",
+      "fee": 0,
+      "notes": "One per unincorporated contractor paid $600 or more in the year. Collect a W-9 before the first payment, not in January.",
+      "reference": "irs.gov — 1099-NEC"
+    },
+    {
+      "id": "fincen-boi",
+      "title": "Beneficial ownership report",
+      "authority": "FinCEN",
+      "form": "BOI report",
+      "cadence": "one-time",
+      "nextDue": null,
+      "lastFiled": null,
+      "fee": 0,
+      "status": "verify",
+      "notes": "The scope of this requirement changed during 2025 and domestic companies were exempted by interim rule. Confirm the current position before filing or assuming you are exempt.",
+      "reference": "fincen.gov/boi"
+    },
+    {
+      "id": "dba-renewal",
+      "title": "Fictitious business name renewal",
+      "authority": "LA County Registrar-Recorder",
+      "form": "FBN statement",
+      "cadence": "5-yearly",
+      "nextDue": "2029-03-20",
+      "lastFiled": "2024-03-20",
+      "fee": 26,
+      "notes": "Needed because the studio trades as \"baa atelier\" rather than the registered legal name. Expires five years from filing.",
+      "reference": "lavote.gov"
+    }
+  ],
+  "licenses": [
+    { "name": "Contractor licence (C-33)", "number": "1098765", "issuer": "CSLB", "issued": "2025-05-20", "expires": "2027-05-31" },
+    { "name": "Seller's permit", "number": "SR-KH-1234567", "issuer": "CDTFA", "issued": "2024-04-02", "expires": null },
+    { "name": "Business tax certificate", "number": "0002345678-0001-4", "issuer": "City of Los Angeles", "issued": "2024-04-15", "expires": "2027-02-28" }
+  ],
+  "insurance": [
+    { "type": "General liability", "carrier": "Hiscox", "policy": "GL-4471902", "coverage": "$2,000,000 aggregate", "premium": 2160, "renews": "2027-03-02" },
+    { "type": "Workers' compensation", "carrier": "State Fund", "policy": "WC-88231", "coverage": "Statutory", "premium": 3400, "renews": "2027-01-15" },
+    { "type": "Commercial auto", "carrier": "Progressive", "policy": "CA-55120", "coverage": "$1,000,000", "premium": 1480, "renews": "2026-11-08" },
+    { "type": "Inland marine (tools & equipment)", "carrier": "Hiscox", "policy": "IM-4471903", "coverage": "$45,000", "premium": 520, "renews": "2027-03-02" }
+  ],
+  "contracts": [
+    { "name": "Master services agreement", "counterparty": "Sunter Interiors", "signed": "2026-02-11", "expires": "2027-02-11", "value": null },
+    { "name": "Residential finishing contract", "counterparty": "Marguerite Vaillant", "signed": "2026-06-20", "expires": null, "value": 48500 },
+    { "name": "Phase two work order", "counterparty": "La Vida Restaurant Group", "signed": "2026-07-30", "expires": null, "value": 27400 }
+  ]
+}
